@@ -1,0 +1,369 @@
+
+import { useMemo, useState } from "react"
+
+const properties = [
+  {
+    id: 1,
+    status: "For Sale",
+    title: "Spacious 3 Bedroom Apartment – Master En-suite",
+    location: "Syokimau, Off Mombasa Road",
+    price: "KES 9 million",
+    type: "Apartment",
+    bedrooms: 3,
+    bathrooms: 2,
+    parking: "Ample",
+    featured: true,
+    image: "/property-gallery-1.jpeg",
+    gallery: [
+      "/property-gallery-1.jpeg",
+      "/property-gallery-2.jpeg",
+      "/property-gallery-3.jpeg",
+      "/property-gallery-4.jpeg",
+      "/property-gallery-5.jpeg",
+      "/property-gallery-6.jpeg",
+      "/property-gallery-7.jpeg",
+      "/property-gallery-8.jpeg"
+    ],
+    description:
+      "This modern and spacious 3-bedroom apartment is located in a prime area of Syokimau, just off Mombasa Road — ideal for family living or investment.",
+    features: [
+      "Spacious living room opening to a private balcony",
+      "Modern fitted kitchen with heating boiler",
+      "Separate dining area with excellent natural lighting",
+      "Master bedroom en-suite",
+      "In-built wardrobes",
+      "Soundproof sliding windows",
+      "Plug-in internet connectivity",
+      "Underground water storage"
+    ],
+    amenities: [
+      "Ample parking for residents and visitors",
+      "Children’s playground with a well-manicured garden",
+      "Backup generator for common areas and apartments",
+      "Electric fence for enhanced security",
+      "Cabro-paved driveway"
+    ]
+  },
+  {
+    id: 2,
+    status: "Available Slot",
+    title: "2 Bedroom Apartment Listing Slot",
+    location: "Add your next location",
+    price: "Add price",
+    type: "Apartment",
+    bedrooms: "-",
+    bathrooms: "-",
+    parking: "-",
+    featured: false,
+    image: "/property-gallery-2.jpeg",
+    gallery: [],
+    description: "Ready for your next property listing. Replace this with real details and photos.",
+    features: [
+      "Editable title, location, and pricing",
+      "Can be changed to rental or sale",
+      "Ready for your property photos"
+    ],
+    amenities: [
+      "WhatsApp inquiry button",
+      "Call now button",
+      "Easy to update"
+    ]
+  },
+  {
+    id: 3,
+    status: "Available Slot",
+    title: "Maisonette or Land Listing Slot",
+    location: "Add your next location",
+    price: "Add price",
+    type: "Custom Listing",
+    bedrooms: "-",
+    bathrooms: "-",
+    parking: "-",
+    featured: false,
+    image: "/property-gallery-3.jpeg",
+    gallery: [],
+    description: "Use this section for another active listing as your property business grows.",
+    features: [
+      "Works for plots, homes, offices, and rentals",
+      "Matches the full website design",
+      "Lead generation ready"
+    ],
+    amenities: [
+      "Mobile friendly",
+      "Quick to customize",
+      "Professional presentation"
+    ]
+  }
+]
+
+function Logo() {
+  return (
+    <div className="logo-wrap">
+      <div className="logo-mark">SM</div>
+      <div>
+        <div className="brand">Samuel Mbugua Properties</div>
+        <div className="subbrand">Trusted property sales and listings</div>
+      </div>
+    </div>
+  )
+}
+
+function PropertyCard({ property, onSelect }) {
+  return (
+    <article className="property-card">
+      <img src={property.image} alt={property.title} />
+      <div className="property-card-body">
+        <div className="mini-row">
+          <span className="tag">{property.status}</span>
+          <strong>{property.price}</strong>
+        </div>
+        <h3>{property.title}</h3>
+        <p className="location">{property.location}</p>
+        <p className="card-text">{property.description}</p>
+        <div className="mini-row actions">
+          <button className="btn small primary" onClick={() => onSelect(property)}>
+            View Details
+          </button>
+          <a className="btn small secondary" href="https://wa.me/254746860891" target="_blank" rel="noreferrer">
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function InquiryForm({ selectedProperty }) {
+  const [name, setName] = useState("")
+  const [phone, setPhone] = useState("")
+  const [email, setEmail] = useState("")
+  const [message, setMessage] = useState("")
+
+  const subject = useMemo(
+    () => `Property Inquiry - ${selectedProperty.title}`,
+    [selectedProperty]
+  )
+
+  const body = useMemo(() => {
+    return `Hello Samuel,%0D%0A%0D%0AName: ${encodeURIComponent(name)}%0D%0APhone: ${encodeURIComponent(phone)}%0D%0AEmail: ${encodeURIComponent(email)}%0D%0AInterested Property: ${encodeURIComponent(selectedProperty.title)}%0D%0ALocation: ${encodeURIComponent(selectedProperty.location)}%0D%0A%0D%0AMessage:%0D%0A${encodeURIComponent(message)}`
+  }, [name, phone, email, message, selectedProperty])
+
+  const whatsappMessage = useMemo(() => {
+    return `Hello Samuel, I am interested in ${selectedProperty.title} located in ${selectedProperty.location}. My name is ${name || "Client"}, phone ${phone || "not provided"}, email ${email || "not provided"}. Message: ${message || "Please share more details."}`
+  }, [name, phone, email, message, selectedProperty])
+
+  return (
+    <div className="contact-grid">
+      <div className="detail-box">
+        <h4>Contact Details</h4>
+        <ul>
+          <li><strong>Phone:</strong> <a href="tel:+254746860891">0746860891</a></li>
+          <li><strong>Email:</strong> <a href="mailto:mbuguasamuel121@gmail.com">mbuguasamuel121@gmail.com</a></li>
+          <li><strong>WhatsApp:</strong> <a href="https://wa.me/254746860891" target="_blank" rel="noreferrer">0746860891</a></li>
+          <li><strong>Location:</strong> Nairobi, Kenya</li>
+          <li><strong>Selected Listing:</strong> {selectedProperty.title}</li>
+        </ul>
+      </div>
+
+      <form className="contact-form" onSubmit={(e) => e.preventDefault()}>
+        <input value={name} onChange={(e) => setName(e.target.value)} type="text" placeholder="Your name" />
+        <input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" placeholder="Phone number" />
+        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Email address" />
+        <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows="5" placeholder="Tell us what property you are looking for"></textarea>
+        <div className="cta-row form-actions">
+          <a className="btn primary" href={`mailto:mbuguasamuel121@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`}>
+            Send by Email
+          </a>
+          <a className="btn secondary" href={`https://wa.me/254746860891?text=${encodeURIComponent(whatsappMessage)}`} target="_blank" rel="noreferrer">
+            Send to WhatsApp
+          </a>
+        </div>
+      </form>
+    </div>
+  )
+}
+
+export default function App() {
+  const featured = properties[0]
+  const [selectedProperty, setSelectedProperty] = useState(featured)
+
+  return (
+    <div>
+      <header className="site-header">
+        <div className="container nav">
+          <Logo />
+          <div className="nav-links">
+            <a href="#listings">Listings</a>
+            <a href="#featured">Featured</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </header>
+
+      <section className="hero">
+        <div className="container hero-grid">
+          <div>
+            <div className="pill">Branded Real Estate Website</div>
+            <h1>Find your next home or investment property.</h1>
+            <p className="lead">
+              Samuel Mbugua Properties helps buyers and investors discover verified listings in prime locations across Kenya.
+            </p>
+            <div className="cta-row">
+              <a className="btn primary" href="#listings">Browse Listings</a>
+              <a className="btn secondary" href="https://wa.me/254746860891" target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
+          </div>
+          <div className="hero-card">
+            <img src={featured.image} alt={featured.title} />
+            <div className="hero-overlay">
+              <strong>Featured Property</strong>
+              <span>Syokimau apartment now available</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="stats">
+        <div className="container stat-grid">
+          <div className="stat-card"><strong>KES 9M</strong><span>Competitive asking price</span></div>
+          <div className="stat-card"><strong>3 Bed</strong><span>Master en-suite layout</span></div>
+          <div className="stat-card"><strong>Secure</strong><span>Electric fence and backup power</span></div>
+          <div className="stat-card"><strong>8 Photos</strong><span>Uploaded images added</span></div>
+        </div>
+      </section>
+
+      <section className="listing-section" id="listings">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Property Listings</p>
+              <h2>Multi-Property View</h2>
+            </div>
+            <span className="tag">{properties.length} listings</span>
+          </div>
+
+          <div className="property-grid">
+            {properties.map((property) => (
+              <PropertyCard key={property.id} property={property} onSelect={setSelectedProperty} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="listing-section" id="featured">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Property Details</p>
+              <h2>{selectedProperty.title}</h2>
+            </div>
+            <span className="tag">{selectedProperty.price}</span>
+          </div>
+
+          <div className="listing-card">
+            <div className="listing-image">
+              <img src={selectedProperty.image} alt={selectedProperty.title} />
+            </div>
+            <div className="listing-content">
+              <div className="price-row">
+                <h3>{selectedProperty.title}</h3>
+                <div className="price">{selectedProperty.price}</div>
+              </div>
+              <p className="location">{selectedProperty.location}</p>
+              <p className="description">{selectedProperty.description}</p>
+
+              <div className="meta">
+                <div><strong>Bedrooms:</strong> {selectedProperty.bedrooms}</div>
+                <div><strong>Bathrooms:</strong> {selectedProperty.bathrooms}</div>
+                <div><strong>Parking:</strong> {selectedProperty.parking}</div>
+              </div>
+
+              <div className="detail-box">
+                <h4>Property Features</h4>
+                <ul>
+                  {selectedProperty.features.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+
+              <div className="detail-box">
+                <h4>Amenities</h4>
+                <ul>
+                  {selectedProperty.amenities.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+
+              <div className="cta-row">
+                <a className="btn primary" href="tel:+254746860891">Call Now</a>
+                <a className="btn secondary" href={`https://wa.me/254746860891?text=${encodeURIComponent(`Hello Samuel, I am interested in ${selectedProperty.title} at ${selectedProperty.location}. Please share more details.`)}`} target="_blank" rel="noreferrer">
+                  Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="gallery-section" id="gallery">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Uploaded Property Photos</p>
+              <h2>Photo Gallery</h2>
+            </div>
+            <span className="tag">Real images</span>
+          </div>
+          <div className="gallery-grid">
+            {featured.gallery.map((img, index) => (
+              <div className="gallery-card" key={img}>
+                <img src={img} alt={`Property photo ${index + 1}`} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about" id="about">
+        <div className="container about-grid">
+          <div>
+            <p className="eyebrow">About Us</p>
+            <h2>A modern property brand built for trust and fast response.</h2>
+            <p>
+              We connect serious buyers and investors with quality property opportunities. Our focus is on clear communication,
+              verified listings, and a smooth customer journey from inquiry to closing.
+            </p>
+          </div>
+          <div className="detail-box">
+            <h4>Why clients choose us</h4>
+            <ul>
+              <li>Verified sale listings</li>
+              <li>Fast WhatsApp responses</li>
+              <li>Property guidance for buyers and investors</li>
+              <li>Professional client care</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact" id="contact">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Inquiry Form</p>
+              <h2>Send an inquiry for a selected property</h2>
+            </div>
+            <span className="tag">{selectedProperty.title}</span>
+          </div>
+          <InquiryForm selectedProperty={selectedProperty} />
+        </div>
+      </section>
+
+      <footer className="site-footer">
+        <div className="container footer-row">
+          <span>© 2026 Samuel Mbugua Properties</span>
+          <span>Built for property sales and lead generation</span>
+        </div>
+      </footer>
+    </div>
+  )
+}
